@@ -67,9 +67,12 @@ public class PostJob extends AppCompatActivity {
                 String duration = edDuration.getText().toString();
                 String location = edLocation.getText().toString();
                 String contact = edContact.getText().toString();
+                String userEmail = getSharedPreferences("myApp", MODE_PRIVATE).getString("email", "");
 
-                String url = "http://192.168.1.102/apps/post_job.php?a=" + title
-                        + "&b=" + description + "&c=" + experience + "&d=" + duration + "&e=" + location + "&f=" + contact ;
+
+                String url = "http://192.168.1.100/apps/post_job.php?a=" + title
+                        + "&b=" + description + "&c=" + experience + "&d=" + duration + "&e=" + location + "&f=" + contact
+                        + "&g=" + userEmail;
 
                 progressBar.setVisibility(View.VISIBLE);
 

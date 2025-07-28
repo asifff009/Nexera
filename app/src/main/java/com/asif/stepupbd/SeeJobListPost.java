@@ -1,16 +1,17 @@
 package com.asif.stepupbd;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.*;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.*;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.*;
-import com.android.volley.toolbox.*;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.Volley;
 
 import org.json.*;
 
@@ -21,7 +22,6 @@ public class SeeJobListPost extends AppCompatActivity {
     ListView listView;
     ProgressBar progressBar;
     ArrayList<HashMap<String, String>> arrayList = new ArrayList<>();
-    String baseUrl = "http://192.168.1.102/apps/getData.php";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,10 +32,18 @@ public class SeeJobListPost extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
         progressBar.setVisibility(View.VISIBLE);
 
+        // Get logged-in user's email from SharedPreferences
+        String userEmail = getSharedPreferences("myApp", MODE_PRIVATE)
+                .getString("email", "");
+
+        String url = "http://192.168.1.100/apps/get_jobs_by_email.php?email=" + userEmail;
+
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET,
-                baseUrl + "/getData.php", null,
+                url, null,
                 response -> {
                     progressBar.setVisibility(View.GONE);
+                    arrayList.clear();
+
                     for (int x = 0; x < response.length(); x++) {
                         try {
                             JSONObject obj = response.getJSONObject(x);
@@ -51,17 +59,33 @@ public class SeeJobListPost extends AppCompatActivity {
                             e.printStackTrace();
                         }
                     }
+
                     listView.setAdapter(new MyAdapter());
                 },
-                error -> Log.e("VOLLEY", error.toString()));
+                error -> {
+                    progressBar.setVisibility(View.GONE);
+                    Toast.makeText(this, "Error loading jobs", Toast.LENGTH_SHORT).show();
+                    Log.e("VOLLEY", error.toString());
+                });
 
         Volley.newRequestQueue(this).add(request);
     }
 
     class MyAdapter extends BaseAdapter {
-        @Override public int getCount() { return arrayList.size(); }
-        @Override public Object getItem(int i) { return null; }
-        @Override public long getItemId(int i) { return 0; }
+        @Override
+        public int getCount() {
+            return arrayList.size();
+        }
+
+        @Override
+        public Object getItem(int i) {
+            return arrayList.get(i);
+        }
+
+        @Override
+        public long getItemId(int i) {
+            return i;
+        }
 
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {

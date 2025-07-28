@@ -31,7 +31,7 @@ public class SeeApplyList extends AppCompatActivity {
     ListView listView;
     ProgressBar progressBar;
     ArrayList<HashMap<String, String>> arrayList = new ArrayList<>();
-    String baseUrl = "http://192.168.1.102/apps/getApplyData.php";
+    String baseUrl = "http://192.168.1.100/apps/getApplyData.php";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

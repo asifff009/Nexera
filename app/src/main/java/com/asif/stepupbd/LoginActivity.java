@@ -22,7 +22,7 @@ public class LoginActivity extends AppCompatActivity {
 
     EditText emailInput, passwordInput;
     Button loginBtn, signupBtn;
-    String URL = "http://192.168.1.102/apps/login.php";  // Replace with your server IP
+    String URL = "http://192.168.1.100/apps/login.php";
 
     @SuppressLint("MissingInflatedId")
     @Override
@@ -35,8 +35,13 @@ public class LoginActivity extends AppCompatActivity {
         loginBtn = findViewById(R.id.loginBtn);
         signupBtn = findViewById(R.id.signupBtn);
 
-        signupBtn.setOnClickListener(v -> startActivity(new Intent(LoginActivity.this, SignupActivity.class)));
+        // Go to Signup Activity
+        signupBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginActivity.this, SignupActivity.class);
+            startActivity(intent);
+        });
 
+        // Login Button
         loginBtn.setOnClickListener(v -> {
             String email = emailInput.getText().toString().trim();
             String passwordRaw = passwordInput.getText().toString().trim();
@@ -46,19 +51,23 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
+            // Encrypt the password before sending
             String hashedPassword = sha256(passwordRaw);
 
+            // Send POST request to login.php
             StringRequest request = new StringRequest(Request.Method.POST, URL,
                     response -> {
                         response = response.trim();
                         if (response.startsWith("success:")) {
                             String userType = response.split(":")[1];
 
+                            // Save user email and type in SharedPreferences
                             SharedPreferences.Editor editor = getSharedPreferences("myApp", MODE_PRIVATE).edit();
                             editor.putString("email", email);
                             editor.putString("user_type", userType);
                             editor.apply();
 
+                            // Redirect based on user type
                             Intent intent;
                             switch (userType) {
                                 case "employee":
@@ -95,6 +104,7 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
+    // Helper method to hash password using SHA-256
     public static String sha256(String base) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");

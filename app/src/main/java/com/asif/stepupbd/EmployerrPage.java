@@ -38,6 +38,10 @@ public class EmployerrPage extends AppCompatActivity {
         // Auto-scroll images
         startAutoScroll();
 
+        // Get employer email from SharedPreferences
+        SharedPreferences preferences = getSharedPreferences("myApp", MODE_PRIVATE);
+        String employerEmail = preferences.getString("email", "none@example.com");
+
         // Button Listeners
         postJobBtn.setOnClickListener(v ->
                 startActivity(new Intent(EmployerrPage.this, PostJob.class)));
@@ -45,11 +49,14 @@ public class EmployerrPage extends AppCompatActivity {
         buttonSeeJob.setOnClickListener(v ->
                 startActivity(new Intent(EmployerrPage.this, SeeJobListPost.class)));
 
-        buttonSeeApplicant.setOnClickListener(v ->
-                startActivity(new Intent(EmployerrPage.this, SeeApplyList.class)));
+        buttonSeeApplicant.setOnClickListener(v -> {
+            // 👇 Pass email via Intent to SeeApplyList
+            Intent intent = new Intent(EmployerrPage.this, SeeApplyList.class);
+            intent.putExtra("employer_email", employerEmail);
+            startActivity(intent);
+        });
 
         logoutBtn.setOnClickListener(v -> {
-            SharedPreferences preferences = getSharedPreferences("myApp", MODE_PRIVATE);
             preferences.edit().clear().apply();
             Intent intent = new Intent(EmployerrPage.this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
