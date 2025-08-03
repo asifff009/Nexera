@@ -22,6 +22,7 @@ public class SeeJobListPost extends AppCompatActivity {
     ListView listView;
     ProgressBar progressBar;
     ArrayList<HashMap<String, String>> arrayList = new ArrayList<>();
+    String userEmail;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,11 +33,12 @@ public class SeeJobListPost extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
         progressBar.setVisibility(View.VISIBLE);
 
-        // Get logged-in user's email from SharedPreferences
-        String userEmail = getSharedPreferences("myApp", MODE_PRIVATE)
-                .getString("email", "");
+        // ✅ Get email from Intent
+        userEmail = getIntent().getStringExtra("email");
+        Log.d("EMAIL_DEBUG", "Fetching jobs for email: " + userEmail);
 
-        String url = "http://192.168.1.100/apps/get_jobs_by_email.php?email=" + userEmail;
+        // ✅ Construct URL
+        String url = "http://192.168.1.102/apps/get_jobs_by_email.php?email=" + userEmail;
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET,
                 url, null,
@@ -54,10 +56,16 @@ public class SeeJobListPost extends AppCompatActivity {
                             map.put("duration", obj.getString("duration"));
                             map.put("location", obj.getString("location"));
                             map.put("contact", obj.getString("contact"));
+                            map.put("id", obj.getString("id")); // job id
+
                             arrayList.add(map);
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
+                    }
+
+                    if (arrayList.isEmpty()) {
+                        Toast.makeText(SeeJobListPost.this, "No jobs found for this email.", Toast.LENGTH_SHORT).show();
                     }
 
                     listView.setAdapter(new MyAdapter());
@@ -106,6 +114,7 @@ public class SeeJobListPost extends AppCompatActivity {
                 intent.putExtra("duration", job.get("duration"));
                 intent.putExtra("location", job.get("location"));
                 intent.putExtra("contact", job.get("contact"));
+                intent.putExtra("id", job.get("id"));
                 startActivity(intent);
             });
 

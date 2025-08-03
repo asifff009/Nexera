@@ -22,7 +22,7 @@ public class LoginActivity extends AppCompatActivity {
 
     EditText emailInput, passwordInput;
     Button loginBtn, signupBtn;
-    String URL = "http://192.168.1.100/apps/login.php";
+    String URL = "http://192.168.1.102/apps/login.php";
 
     @SuppressLint("MissingInflatedId")
     @Override

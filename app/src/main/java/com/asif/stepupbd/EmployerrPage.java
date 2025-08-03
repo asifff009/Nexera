@@ -46,8 +46,11 @@ public class EmployerrPage extends AppCompatActivity {
         postJobBtn.setOnClickListener(v ->
                 startActivity(new Intent(EmployerrPage.this, PostJob.class)));
 
-        buttonSeeJob.setOnClickListener(v ->
-                startActivity(new Intent(EmployerrPage.this, SeeJobListPost.class)));
+        buttonSeeJob.setOnClickListener(v -> {
+            Intent intent = new Intent(EmployerrPage.this, SeeJobListPost.class);
+            intent.putExtra("email", employerEmail);
+            startActivity(intent);
+        });
 
         buttonSeeApplicant.setOnClickListener(v -> {
             // 👇 Pass email via Intent to SeeApplyList

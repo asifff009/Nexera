@@ -50,7 +50,8 @@ public class ApplyInfo extends AppCompatActivity {
                 String location = edLocation.getText().toString();
                 String contact = edContact.getText().toString();
 
-                String url = "http://192.168.1.100/apps/apply_job.php?a=" + name
+
+                String url = "http://192.168.1.102/apps/apply_job.php?a=" + name
                         + "&b=" + interest + "&c=" + experience + "&d=" + skill + "&e=" + location + "&f=" + contact ;
 
 

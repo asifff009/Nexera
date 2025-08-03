@@ -20,7 +20,55 @@
         android:theme="@style/Theme.StepUpBD"
         android:usesCleartextTraffic="true">
         <activity
-            android:name=".ApplicantsListActivity"
+            android:name=".BusinessSuccessStories"
+            android:exported="false" />
+        <activity
+            android:name=".BusinessIdeasBySector"
+            android:exported="false" />
+        <activity
+            android:name=".BusinessIdeasByCost"
+            android:exported="false" />
+        <activity
+            android:name=".BusinessIdeas"
+            android:exported="false" />
+        <activity
+            android:name=".FullDescriptionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MyAdapter"
+            android:exported="false" />
+        <activity
+            android:name=".BusinessIdeasPage"
+            android:exported="false" />
+        <activity
+            android:name=".ActivityUpdateJob"
+            android:exported="false" />
+        <activity
+            android:name=".AiIdeaGenarate"
+            android:exported="false" />
+        <activity
+            android:name=".Motivation"
+            android:exported="false" />
+        <activity
+            android:name=".IdeaBySector"
+            android:exported="false" />
+        <activity
+            android:name=".IdeaByCost"
+            android:exported="false" />
+        <activity
+            android:name=".BusIdeasPage"
+            android:exported="false" />
+        <activity
+            android:name=".AiSuggestion"
+            android:exported="false" />
+        <activity
+            android:name=".UpdateJobActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ApplicantListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ApplyActivity"
             android:exported="false" />
         <activity
             android:name=".ApplyDetails"
