@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:orientation="vertical">
+
+        <!-- Box 1 -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Many of us dream of starting our own business. When looking around, it’s tempting to think, “Hey, anyone can do this!” But it’s important to remember that there’s a difference between merely starting a business on paper and setting yourself up for success."
+                android:textSize="16sp"
+                android:textColor="#212121"
+                android:lineSpacingExtra="6dp"
+                android:padding="16dp"
+                android:fontFamily="@font/opensans_semibold"
+                android:letterSpacing="0.02"
+                android:justificationMode="inter_word" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Box 2 -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Done correctly, it takes careful planning, investment, and motivation. Going in blind and starting a business without knowing what you’re getting into can lead to costly failure."
+                android:textSize="16sp"
+                android:textColor="#212121"
+                android:lineSpacingExtra="6dp"
+                android:padding="16dp"
+                android:fontFamily="@font/opensans_semibold"
+                android:letterSpacing="0.02"
+                android:justificationMode="inter_word" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Box 3 -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="This article attempts to remove guesswork by showing you how to start a business in 13 steps. Laws may vary by region, so consult with a local lawyer for legal advice."
+                android:textSize="16sp"
+                android:textColor="#212121"
+                android:lineSpacingExtra="6dp"
+                android:padding="16dp"
+                android:fontFamily="@font/opensans_semibold"
+                android:letterSpacing="0.02"
+                android:justificationMode="inter_word" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Add more cards for additional text blocks as needed -->
+
+    </LinearLayout>
+</ScrollView>

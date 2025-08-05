@@ -1,21 +1,29 @@
 package com.asif.stepupbd;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.*;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SearchView;
+
 import com.android.volley.*;
 import com.android.volley.toolbox.*;
 import org.json.*;
+
 import java.util.*;
 
 public class ViewJobs extends AppCompatActivity {
 
     ListView listView;
     ProgressBar progressBar;
+    SearchView searchView;
     ArrayList<HashMap<String, String>> jobList = new ArrayList<>();
-    String baseUrl = "http://192.168.1.102/apps/getData.php";
+    ArrayList<HashMap<String, String>> filteredList = new ArrayList<>();
+    JobAdapter adapter;
+
+    String baseUrl = "http://192.168.1.101/apps/getData.php";  // Replace with your API endpoint
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,11 +32,38 @@ public class ViewJobs extends AppCompatActivity {
 
         listView = findViewById(R.id.listView);
         progressBar = findViewById(R.id.progressBar);
+        searchView = findViewById(R.id.searchView);
+
+        // Ensure SearchView EditText colors are set after view is ready
+        searchView.setIconifiedByDefault(false); // Always show the text field
+
+        searchView.post(() -> {
+            int id = searchView.getContext().getResources().getIdentifier("android:id/search_src_text", null, null);
+            EditText searchEditText = searchView.findViewById(id);
+            if (searchEditText != null) {
+                searchEditText.setTextColor(Color.BLACK);            // Make typed text black
+                searchEditText.setHintTextColor(Color.GRAY);         // Hint color
+                searchEditText.setBackgroundColor(Color.WHITE);      // Background color for contrast
+                searchEditText.setTextSize(16);                      // Optional: increase size
+            }
+
+            // Remove underline/border (optional)
+            int plateId = searchView.getContext().getResources().getIdentifier("android:id/search_plate", null, null);
+            View plate = searchView.findViewById(plateId);
+            if (plate != null) {
+                plate.setBackgroundColor(Color.TRANSPARENT); // Remove default background
+            }
+        });
+
+
+
         progressBar.setVisibility(View.VISIBLE);
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, baseUrl, null,
                 response -> {
                     progressBar.setVisibility(View.GONE);
+                    jobList.clear();
+                    filteredList.clear();
                     for (int i = 0; i < response.length(); i++) {
                         try {
                             JSONObject obj = response.getJSONObject(i);
@@ -44,7 +79,9 @@ public class ViewJobs extends AppCompatActivity {
                             e.printStackTrace();
                         }
                     }
-                    listView.setAdapter(new JobAdapter());
+                    filteredList.addAll(jobList);
+                    adapter = new JobAdapter();
+                    listView.setAdapter(adapter);
                 },
                 error -> {
                     progressBar.setVisibility(View.GONE);
@@ -52,17 +89,57 @@ public class ViewJobs extends AppCompatActivity {
                 });
 
         Volley.newRequestQueue(this).add(request);
+
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                filterJobs(query);
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                filterJobs(newText);
+                return false;
+            }
+        });
+    }
+
+    private void filterJobs(String text) {
+        filteredList.clear();
+        if (text.isEmpty()) {
+            filteredList.addAll(jobList);
+        } else {
+            String query = text.toLowerCase();
+            for (HashMap<String, String> job : jobList) {
+                if (job.get("location").toLowerCase().contains(query)) {
+                    filteredList.add(job);
+                }
+            }
+        }
+        if (adapter != null) adapter.notifyDataSetChanged();
     }
 
     class JobAdapter extends BaseAdapter {
-        @Override public int getCount() { return jobList.size(); }
-        @Override public Object getItem(int i) { return jobList.get(i); }
-        @Override public long getItemId(int i) { return i; }
+        @Override
+        public int getCount() {
+            return filteredList.size();
+        }
+
+        @Override
+        public Object getItem(int i) {
+            return filteredList.get(i);
+        }
+
+        @Override
+        public long getItemId(int i) {
+            return i;
+        }
 
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
             View view = getLayoutInflater().inflate(R.layout.item, parent, false);
-            HashMap<String, String> job = jobList.get(position);
+            HashMap<String, String> job = filteredList.get(position);
 
             TextView textTitle = view.findViewById(R.id.textTitle);
             TextView textDescription = view.findViewById(R.id.textDescription);

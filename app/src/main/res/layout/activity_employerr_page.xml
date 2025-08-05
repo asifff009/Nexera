@@ -6,8 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="20dp"
-    android:background="@drawable/employee_design"
-    >  <!-- Optional: dark bg for white text -->
+    android:background="@drawable/employee_design" >  <!-- Optional: dark bg for white text -->
 
     <TextView
         android:layout_width="match_parent"
@@ -126,7 +125,8 @@
         android:alignmentMode="alignMargins"
         android:rowOrderPreserved="false">
 
-        <Button
+        <!-- Post Job Button -->
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/postJobBtn"
             android:layout_width="0dp"
             android:layout_height="60dp"
@@ -134,14 +134,17 @@
             android:layout_margin="8dp"
             android:text="Post Job"
             android:textSize="15sp"
-            android:fontFamily="@font/open_sans_bold"
-            android:textColor="#000000"
+            android:textColor="#FFFFFF"
+            android:fontFamily="sans-serif-medium"
             android:gravity="center"
-            android:background="@drawable/bottom_curved"
+            android:background="@drawable/rounded_button"
             android:padding="10dp"
-            android:textStyle="bold"/>
+            android:textStyle="bold"
+            android:elevation="6dp"
+            android:textAllCaps="false" />
 
-        <Button
+        <!-- See Posted Jobs Button -->
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/buttonSeeJob"
             android:layout_width="0dp"
             android:layout_height="60dp"
@@ -149,14 +152,17 @@
             android:layout_margin="8dp"
             android:text="See Posted Jobs"
             android:textSize="15sp"
-            android:fontFamily="@font/open_sans_bold"
-            android:textColor="#000000"
+            android:textColor="#FFFFFF"
+            android:fontFamily="sans-serif-medium"
             android:gravity="center"
-            android:background="@drawable/bottom_curved"
+            android:background="@drawable/rounded_button"
             android:padding="10dp"
-            android:textStyle="bold"/>
+            android:textStyle="bold"
+            android:elevation="6dp"
+            android:textAllCaps="false" />
 
-        <Button
+        <!-- See Applicant Button -->
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/buttonSeeApplicant"
             android:layout_width="0dp"
             android:layout_height="60dp"
@@ -164,15 +170,17 @@
             android:layout_margin="8dp"
             android:text="See Applicant"
             android:textSize="15sp"
-            android:textColor="#000000"
+            android:textColor="#FFFFFF"
             android:gravity="center"
-            android:fontFamily="@font/open_sans_bold"
-            android:backgroundTint="#2196F3"
-            android:background="@drawable/bottom_curved"
+            android:fontFamily="sans-serif-medium"
+            android:background="@drawable/rounded_button"
             android:padding="10dp"
-            android:textStyle="bold"/>
+            android:textStyle="bold"
+            android:elevation="6dp"
+            android:textAllCaps="false" />
 
-        <Button
+        <!-- Logout Button -->
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/logoutBtn"
             android:layout_width="0dp"
             android:layout_height="60dp"
@@ -180,13 +188,14 @@
             android:layout_margin="8dp"
             android:text="Log out"
             android:textSize="15sp"
-            android:fontFamily="@font/open_sans_bold"
-            android:textColor="#000000"
+            android:textColor="#FFFFFF"
             android:gravity="center"
-            android:backgroundTint="#2196F3"
-            android:background="@drawable/bottom_curved"
+            android:fontFamily="sans-serif-medium"
+            android:background="@drawable/rounded_button"
             android:padding="10dp"
-            android:textStyle="bold"/>
+            android:textStyle="bold"
+            android:elevation="6dp"
+            android:textAllCaps="false" />
 
     </GridLayout>
 

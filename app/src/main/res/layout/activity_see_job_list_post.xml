@@ -6,6 +6,7 @@
     android:layout_height="match_parent"
     android:background="#F5F5F5">
 
+
     <ProgressBar
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
