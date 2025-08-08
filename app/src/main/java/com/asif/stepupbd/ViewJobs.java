@@ -1,6 +1,7 @@
 package com.asif.stepupbd;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.*;
@@ -17,13 +18,14 @@ import java.util.*;
 public class ViewJobs extends AppCompatActivity {
 
     ListView listView;
+    Button btnLogout;
     ProgressBar progressBar;
     SearchView searchView;
     ArrayList<HashMap<String, String>> jobList = new ArrayList<>();
     ArrayList<HashMap<String, String>> filteredList = new ArrayList<>();
     JobAdapter adapter;
 
-    String baseUrl = "http://192.168.1.101/apps/getData.php";  // Replace with your API endpoint
+    String baseUrl = "http://192.168.1.102/apps/getData.php";  // Replace with your API endpoint
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +35,8 @@ public class ViewJobs extends AppCompatActivity {
         listView = findViewById(R.id.listView);
         progressBar = findViewById(R.id.progressBar);
         searchView = findViewById(R.id.searchView);
+
+        btnLogout = findViewById(R.id.btnLogout);
 
         // Ensure SearchView EditText colors are set after view is ready
         searchView.setIconifiedByDefault(false); // Always show the text field
@@ -55,6 +59,13 @@ public class ViewJobs extends AppCompatActivity {
             }
         });
 
+        btnLogout.setOnClickListener(v -> {
+            SharedPreferences sp = getSharedPreferences("myApp", MODE_PRIVATE);
+            sp.edit().clear().apply();
+            Intent intent = new Intent(ViewJobs.this, LoginActivity.class);
+            startActivity(intent);
+            finish();
+        });
 
 
         progressBar.setVisibility(View.VISIBLE);

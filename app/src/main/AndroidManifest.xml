@@ -20,6 +20,9 @@
         android:theme="@style/Theme.StepUpBD"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".ClotheInfo"
+            android:exported="false" />
+        <activity
             android:name=".BusinessSuccessStories"
             android:exported="false" />
         <activity
@@ -30,18 +33,6 @@
             android:exported="false" />
         <activity
             android:name=".BusinessIdeas"
-            android:exported="false" />
-        <activity
-            android:name=".FullDescriptionActivity"
-            android:exported="false" />
-        <activity
-            android:name=".MyAdapter"
-            android:exported="false" />
-        <activity
-            android:name=".BusinessIdeasPage"
-            android:exported="false" />
-        <activity
-            android:name=".ActivityUpdateJob"
             android:exported="false" />
         <activity
             android:name=".AiIdeaGenarate"
@@ -66,9 +57,6 @@
             android:exported="false" />
         <activity
             android:name=".ApplicantListActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ApplyActivity"
             android:exported="false" />
         <activity
             android:name=".ApplyDetails"

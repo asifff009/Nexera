@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
+    android:background="@drawable/e7"
     android:padding="16dp"
     >
 
@@ -131,7 +131,7 @@
             android:text="Post Job"
             android:textSize="18sp"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#D10A470C"
+            android:backgroundTint="#3F51B5"
             android:layout_marginBottom="16dp"
             android:padding="14dp"
             />

@@ -51,7 +51,7 @@ public class ApplicantListActivity extends AppCompatActivity {
     private void loadApplicants() {
         progressBar.setVisibility(View.VISIBLE);
 
-        String url = "http://192.168.1.102/apps/get_applicants.php?email=" + employerEmail;
+        String url = "http://192.168.0.178/apps/get_applicants.php?email=" + employerEmail;
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {

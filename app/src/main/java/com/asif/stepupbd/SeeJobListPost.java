@@ -38,7 +38,7 @@ public class SeeJobListPost extends AppCompatActivity {
         Log.d("EMAIL_DEBUG", "Fetching jobs for email: " + userEmail);
 
         // ✅ Construct URL
-        String url = "http://192.168.1.101/apps/get_jobs_by_email.php?email=" + userEmail;
+        String url = "http://192.168.1.102/apps/get_jobs_by_email.php?email=" + userEmail;
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET,
                 url, null,

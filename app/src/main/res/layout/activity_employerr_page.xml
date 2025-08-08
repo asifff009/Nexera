@@ -2,11 +2,13 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="20dp"
-    android:background="@drawable/employee_design" >  <!-- Optional: dark bg for white text -->
+    android:background="@drawable/e10"
+    tools:ignore="ExtraText">
 
     <TextView
         android:layout_width="match_parent"
@@ -18,9 +20,15 @@
         android:textStyle="bold"
         android:padding="5dp"
         android:fontFamily="@font/open_sans_bold"
-        />
+        android:background="#4D000000"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:elevation="4dp"
+        android:layout_marginBottom="12dp"
+        android:clipToPadding="false" />
 
-    <!-- Banner Slider (HorizontalScrollView with CardViews) -->
     <HorizontalScrollView
         android:id="@+id/scrollView"
         android:layout_width="match_parent"
@@ -37,7 +45,6 @@
             android:orientation="horizontal"
             android:padding="8dp">
 
-            <!-- Banner 1 -->
             <androidx.cardview.widget.CardView
                 android:layout_width="260dp"
                 android:layout_height="140dp"
@@ -52,7 +59,6 @@
                     android:scaleType="fitXY" />
             </androidx.cardview.widget.CardView>
 
-            <!-- Banner 2 -->
             <androidx.cardview.widget.CardView
                 android:layout_width="260dp"
                 android:layout_height="140dp"
@@ -67,7 +73,6 @@
                     android:scaleType="fitXY" />
             </androidx.cardview.widget.CardView>
 
-            <!-- Banner 3 -->
             <androidx.cardview.widget.CardView
                 android:layout_width="260dp"
                 android:layout_height="140dp"
@@ -82,7 +87,6 @@
                     android:scaleType="fitXY" />
             </androidx.cardview.widget.CardView>
 
-            <!-- Banner 4 -->
             <androidx.cardview.widget.CardView
                 android:layout_width="260dp"
                 android:layout_height="140dp"
@@ -97,7 +101,6 @@
                     android:scaleType="fitXY" />
             </androidx.cardview.widget.CardView>
 
-            <!-- Banner 5 -->
             <androidx.cardview.widget.CardView
                 android:layout_width="260dp"
                 android:layout_height="140dp"
@@ -115,7 +118,6 @@
         </LinearLayout>
     </HorizontalScrollView>
 
-    <!-- Buttons in GridLayout 2 columns x 2 rows -->
     <GridLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -123,9 +125,14 @@
         android:rowCount="2"
         android:layout_marginTop="16dp"
         android:alignmentMode="alignMargins"
-        android:rowOrderPreserved="false">
+        android:rowOrderPreserved="false"
+        android:padding="10dp"
+        android:background="@drawable/grid_background"
+        android:clipToPadding="false"
+        android:clipChildren="false"
+        android:layout_marginVertical="0dp"
+        >
 
-        <!-- Post Job Button -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/postJobBtn"
             android:layout_width="0dp"
@@ -143,7 +150,6 @@
             android:elevation="6dp"
             android:textAllCaps="false" />
 
-        <!-- See Posted Jobs Button -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/buttonSeeJob"
             android:layout_width="0dp"
@@ -161,7 +167,6 @@
             android:elevation="6dp"
             android:textAllCaps="false" />
 
-        <!-- See Applicant Button -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/buttonSeeApplicant"
             android:layout_width="0dp"
@@ -179,7 +184,6 @@
             android:elevation="6dp"
             android:textAllCaps="false" />
 
-        <!-- Logout Button -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/logoutBtn"
             android:layout_width="0dp"

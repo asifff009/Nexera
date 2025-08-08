@@ -1,8 +1,9 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:background="#FAFAFA"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp">
+    android:padding="20dp"
+    android:background="@drawable/e14"
+    >
 
     <LinearLayout
         android:orientation="vertical"
@@ -103,7 +104,7 @@
             android:fontFamily="sans-serif-medium"
             android:padding="14dp"
             android:elevation="6dp"
-            android:background="@drawable/rounded_button_save" />
+            android:background="@drawable/rounded_button" />
 
     </LinearLayout>
 </ScrollView>

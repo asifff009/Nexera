@@ -46,7 +46,7 @@ public class UpdateJobActivity extends AppCompatActivity {
             String location = edLocation.getText().toString();
             String contact = edContact.getText().toString();
 
-            String url = "http://192.168.1.101/apps/update.php?id=" + jobId
+            String url = "http://192.168.1.102/apps/update.php?id=" + jobId
                     + "&a=" + title + "&b=" + description + "&c=" + experience
                     + "&d=" + duration + "&e=" + location + "&f=" + contact;
 

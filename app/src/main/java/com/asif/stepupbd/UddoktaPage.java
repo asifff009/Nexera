@@ -20,7 +20,7 @@ public class UddoktaPage extends AppCompatActivity {
     Button btnLogout, buttonAskAI, buttonGenarateIdeas;
 
     HorizontalScrollView scrollView;
-    LinearLayout imageContainer;
+    LinearLayout imageContainer, clothe;
     Handler handler = new Handler();
     int currentIndex = 0;
     int delayMillis = 2000; // 2 seconds
@@ -42,6 +42,16 @@ public class UddoktaPage extends AppCompatActivity {
 
         scrollView = findViewById(R.id.scrollView);
         imageContainer = findViewById(R.id.imageContainer);
+
+        clothe = findViewById(R.id.clothe);
+
+        clothe.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent clotheIntent = new Intent(UddoktaPage.this, ClotheInfo.class);
+                startActivity(clotheIntent);
+            }
+        });
 
         businessIdeas.setOnClickListener(new View.OnClickListener() {
             @Override

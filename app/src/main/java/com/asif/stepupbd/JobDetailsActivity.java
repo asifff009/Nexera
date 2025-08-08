@@ -77,7 +77,7 @@ public class JobDetailsActivity extends AppCompatActivity {
     }
 
     private void deleteJob() {
-        String url = "http://192.168.1.101/apps/delete.php?id=" + jobId;
+        String url = "http://192.168.1.102/apps/delete_job.php?id=" + jobId;
 
         Log.d("DELETE_URL", "Request URL: " + url);
 

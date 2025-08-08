@@ -70,7 +70,7 @@ public class PostJob extends AppCompatActivity {
                 String userEmail = getSharedPreferences("myApp", MODE_PRIVATE).getString("email", "");
 
 
-                String url = "http://192.168.1.101/apps/post_job.php?a=" + title
+                String url = "http://192.168.1.102/apps/post_job.php?a=" + title
                         + "&b=" + description + "&c=" + experience + "&d=" + duration + "&e=" + location + "&f=" + contact
                         + "&g=" + userEmail;
 

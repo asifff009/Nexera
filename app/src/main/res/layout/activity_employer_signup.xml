@@ -6,8 +6,7 @@
     android:layout_height="match_parent"
     tools:context=".Login"
     android:fillViewport="true"
-    android:background="@drawable/employee_design"
-
+    android:background="@drawable/e12"
     >
 
     <LinearLayout

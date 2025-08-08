@@ -5,33 +5,23 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import android.widget.ListView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
+import android.widget.*;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.android.volley.Request;
-import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.Volley;
+import com.android.volley.*;
+import com.android.volley.toolbox.*;
 
-import org.json.JSONException;
-import org.json.JSONObject;
+import org.json.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.*;
 
 public class SeeApplyList extends AppCompatActivity {
 
     ListView listView;
     ProgressBar progressBar;
     ArrayList<HashMap<String, String>> arrayList = new ArrayList<>();
-    String baseUrl = "http://192.168.1.101/apps/getApplyData.php";
+    String userEmail;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,10 +32,14 @@ public class SeeApplyList extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
         progressBar.setVisibility(View.VISIBLE);
 
-        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET,
-                baseUrl + "/getApplyData.php", null,
+        userEmail = getIntent().getStringExtra("email");
+        String url = "http://192.168.1.102/apps/getApplyData.php?email=" + userEmail;
+
+        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {
                     progressBar.setVisibility(View.GONE);
+                    arrayList.clear();
+
                     for (int x = 0; x < response.length(); x++) {
                         try {
                             JSONObject obj = response.getJSONObject(x);
@@ -61,37 +55,46 @@ public class SeeApplyList extends AppCompatActivity {
                             e.printStackTrace();
                         }
                     }
-                    listView.setAdapter(new SeeApplyList.MyAdapter());
+
+                    if (arrayList.isEmpty()) {
+                        Toast.makeText(this, "No applications found.", Toast.LENGTH_SHORT).show();
+                    }
+
+                    listView.setAdapter(new MyAdapter());
                 },
-                error -> Log.e("VOLLEY", error.toString()));
+                error -> {
+                    progressBar.setVisibility(View.GONE);
+                    Toast.makeText(this, "Error fetching data", Toast.LENGTH_SHORT).show();
+                    Log.e("VOLLEY", error.toString());
+                });
 
         Volley.newRequestQueue(this).add(request);
     }
 
     class MyAdapter extends BaseAdapter {
         @Override public int getCount() { return arrayList.size(); }
-        @Override public Object getItem(int i) { return null; }
-        @Override public long getItemId(int i) { return 0; }
+        @Override public Object getItem(int i) { return arrayList.get(i); }
+        @Override public long getItemId(int i) { return i; }
 
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
             View view = getLayoutInflater().inflate(R.layout.item, null);
-            HashMap<String, String> job = arrayList.get(position);
+            HashMap<String, String> data = arrayList.get(position);
 
             TextView title = view.findViewById(R.id.textTitle);
             TextView desc = view.findViewById(R.id.textDescription);
 
-            title.setText(job.get("name"));
-            desc.setText(job.get("interest"));
+            title.setText(data.get("name"));
+            desc.setText(data.get("interest"));
 
             view.setOnClickListener(v -> {
                 Intent intent = new Intent(SeeApplyList.this, ApplyDetails.class);
-                intent.putExtra("name", job.get("name"));
-                intent.putExtra("interest", job.get("interest"));
-                intent.putExtra("experience", job.get("experience"));
-                intent.putExtra("skill", job.get("skill"));
-                intent.putExtra("location", job.get("location"));
-                intent.putExtra("contact", job.get("contact"));
+                intent.putExtra("name", data.get("name"));
+                intent.putExtra("interest", data.get("interest"));
+                intent.putExtra("experience", data.get("experience"));
+                intent.putExtra("skill", data.get("skill"));
+                intent.putExtra("location", data.get("location"));
+                intent.putExtra("contact", data.get("contact"));
                 startActivity(intent);
             });
 
