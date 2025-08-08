@@ -11,10 +11,12 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 
 public class UddoktaPage extends AppCompatActivity {
 
     LinearLayout businessIdeas;
+    CardView cardClothelayout;
 
     TextView businessIdeasByCost, businessIdeasBySector, successStories;
     Button btnLogout, buttonAskAI, buttonGenarateIdeas;
@@ -32,6 +34,7 @@ public class UddoktaPage extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_uddokta_page);
 
+        cardClothelayout = findViewById(R.id.cardClothelayout);
         businessIdeas = findViewById(R.id.businessIdeas);
         businessIdeasByCost = findViewById(R.id.businessIdeasByCost);
         businessIdeasBySector = findViewById(R.id.businessIdeasBySector);
@@ -45,7 +48,7 @@ public class UddoktaPage extends AppCompatActivity {
 
         clothe = findViewById(R.id.clothe);
 
-        clothe.setOnClickListener(new View.OnClickListener() {
+        cardClothelayout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent clotheIntent = new Intent(UddoktaPage.this, ClotheInfo.class);

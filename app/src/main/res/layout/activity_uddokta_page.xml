@@ -325,6 +325,7 @@
             <!-- Repeat this block for each item -->
             <!-- Item 1: Cloth -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/cardClothelayout"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_columnWeight="1"
@@ -623,8 +624,6 @@
             android:textStyle="bold"
             android:textAllCaps="false"
             android:elevation="6dp" />
-
-
 
 
 
